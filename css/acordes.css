@@ -1,0 +1,72 @@
+#chords .top h1 {
+  padding-bottom: 16px;
+}
+#chords .top .in {
+  padding-top: 22px;
+}
+.dic {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+}
+.dic label {
+  font-weight: 600;
+}
+.dic input {
+  width: 120px;
+  border-color: var(--top-ink);
+  font-weight: 700;
+}
+#neck {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 24vw, 210px);
+  background: #3a2318;
+}
+#dicmsg {
+  font-weight: 600;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick button {
+  min-width: 52px;
+  padding: 0 12px;
+}
+.pick button[aria-pressed="true"] {
+  background: var(--yel);
+  color: var(--blk);
+}
+#chords h2 {
+  font-size: 20px;
+  margin: 26px 0 10px;
+}
+#pos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 60px;
+}
+#pos button {
+  background: none;
+  padding: 10px;
+  border: 2px solid var(--line);
+  height: auto;
+}
+#pos button[aria-pressed="true"] {
+  border-color: var(--ch);
+}
+#pos .dg {
+  width: 122px;
+  height: 150px;
+}
+@media (max-width: 520px) {
+  #pos .dg {
+    width: 91px;
+    height: 112px;
+  }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Palheta</title>
+    <meta name="claude:search" content="Caderno pessoal de cifras para violão, sem propaganda. A pessoa cola a cifra, busca suas músicas, muda o tom, ajusta o capotraste, vê o desenho do acorde ao passar o mouse e usa rolagem automática para tocar. Uma tela separada mostra acordes no braço do violão. A lista tem filtros por etiqueta, afinação, capotraste e pestana. Visual amarelo e preto com uma palheta de violão, nos temas claro e escuro. Também: caderno de cifras, songbook, repertório, chord book." />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Mono:wght@400;700&display=swap" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%200%20108%20108%22%3E%3Cpath%20d=%22M50%20104C35%20104%205%2052%205%2025C5%209%2025%204%2050%204C75%204%2095%209%2095%2025C95%2052%2065%20104%2050%20104Z%22%20fill=%22%23ffd91a%22/%3E%3Cg%20fill=%22%23161311%22%3E%3Ccircle%20cx=%2270%22%20cy=%2225%22%20r=%2210%22/%3E%3Ccircle%20cx=%2251%22%20cy=%2244%22%20r=%2210%22/%3E%3Ccircle%20cx=%2236%22%20cy=%2264%22%20r=%2210%22/%3E%3C/g%3E%3C/svg%3E" />
+    <script>
+      // Aplica o tema escolhido antes de a página aparecer.
+      try {
+        const t = JSON.parse(localStorage.getItem("cad-theme"));
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/inicio.css" />
+    <link rel="stylesheet" href="css/acordes.css" />
+    <link rel="stylesheet" href="css/musica.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+  </head>
+  <body>
+    <header id="app">
+      <div class="in">
+        <a class="logo" href="#"><svg viewBox="0 0 100 108" aria-hidden="true"><path d="M50 104C35 104 5 52 5 25C5 9 25 4 50 4C75 4 95 9 95 25C95 52 65 104 50 104Z" fill="#ffd91a"/><g fill="#161311"><circle cx="70" cy="25" r="10"/><circle cx="51" cy="44" r="10"/><circle cx="36" cy="64" r="10"/></g></svg>Palheta</a>
+        <nav>
+          <a href="#" data-v="home">Músicas</a>
+          <a href="#acordes" data-v="chords">Acordes</a>
+        </nav>
+        <button id="theme" class="ic"></button>
+        <a class="btn main" id="new" href="#nova" aria-label="Nova música"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg><span>Nova música</span></a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section id="hero" class="top" hidden></section>
+      <div class="in">
+        <div id="tools">
+          <input id="q" type="search" placeholder="Buscar por música, artista, letra ou acorde" aria-label="Buscar"/><select id="sort" aria-label="Ordenar">
+            <option value="plays">Mais tocadas</option>
+            <option value="last">Tocadas por último</option>
+            <option value="title">Nome (A a Z)</option>
+            <option value="artist">Artista (A a Z)</option>
+          </select>
+        </div>
+        <div id="tags" role="group" aria-label="Filtros"></div>
+        <p id="msg" aria-live="polite">Carregando suas músicas…</p>
+        <ul id="list"></ul>
+      </div>
+    </main>
+
+    <main id="chords" hidden>
+      <header class="top">
+        <div class="in">
+          <h1>Acordes</h1>
+          <div class="dic">
+            <label for="dic">Acorde</label>
+            <input id="dic" value="G" autocomplete="off" spellcheck="false" /><span id="dicmsg" aria-live="polite"></span>
+          </div>
+        </div>
+        <svg id="neck" role="img" aria-label="Braço do violão com o acorde"></svg>
+      </header>
+      <div class="in">
+        <h2>Nota</h2>
+        <div id="roots" class="pick"></div>
+        <h2>Tipo</h2>
+        <div id="kinds" class="pick"></div>
+        <h2>Posições</h2>
+        <div id="pos"></div>
+      </div>
+    </main>
+
+    <main id="song" hidden>
+      <header class="top">
+        <div class="in">
+          <div class="row">
+            <a class="btn" href="#">← Músicas</a><span style="flex: 1"></span>
+            <button id="s-star" class="star" aria-label="Favorita"></button>
+            <a class="btn" id="s-edit">Editar</a>
+          </div>
+          <h1 id="s-title"></h1>
+          <p id="s-meta"></p>
+        </div>
+      </header>
+      <div class="in">
+        <div id="shapes" aria-label="Acordes da música"></div>
+        <div class="row" style="padding-top: 12px">
+          <div class="st">
+            <button data-a="size" data-d="-1" aria-label="Diminuir letra">−</button>
+            <output id="o-size"></output>
+            <button data-a="size" data-d="1" aria-label="Aumentar letra">+</button>
+          </div>
+          <button id="two" aria-pressed="false">Duas colunas</button>
+          <button id="tabs" aria-pressed="false">Esconder tablaturas</button>
+          <a id="s-link" class="btn" target="_blank" rel="noopener">Ouvir</a>
+          <span id="s-note" class="dim"></span>
+        </div>
+        <div id="sheet"></div>
+      </div>
+      <div id="pop" hidden>
+        <div id="popd"></div>
+        <button id="popn">Outra posição</button>
+      </div>
+      <div id="bar">
+        <div class="in">
+          <div class="st">
+            <button data-a="tom" data-d="-1" aria-label="Descer meio tom">−</button>
+            <output id="o-tom"></output>
+            <button data-a="tom" data-d="1" aria-label="Subir meio tom">+</button>
+          </div>
+          <div class="st">
+            <button data-a="capo" data-d="-1" aria-label="Capotraste uma casa para trás">−</button>
+            <output id="o-capo"></output>
+            <button data-a="capo" data-d="1" aria-label="Capotraste uma casa para frente">+</button>
+          </div>
+          <div class="st">
+            <button data-a="speed" data-d="-1" aria-label="Rolagem mais lenta">−</button>
+            <output id="o-speed"></output>
+            <button data-a="speed" data-d="1" aria-label="Rolagem mais rápida">+</button>
+            <button id="play">Rolar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="edit" hidden>
+      <header class="top">
+        <div class="in"><h1 id="e-h">Nova música</h1></div>
+      </header>
+      <form id="f" class="in" novalidate>
+        <label class="w">Cifra<small>Cole com os acordes em cima da letra, ou escritos no meio dela como [G]. Trechos entre colchetes, como [Refrão], viram títulos.</small>
+            <textarea id="e-text" spellcheck="false" autocapitalize="off"></textarea>
+        </label>
+        <div class="w" id="e-shapes" hidden>
+          <b>Formas dos acordes</b>
+          <small>Clique num acorde para escolher como ele aparece nesta música.</small>
+          <div id="e-chords" class="forms"></div>
+          <div id="e-forms" class="forms" role="group" aria-label="Formas do acorde" hidden></div>
+        </div>
+        <label class="h">Nome da música<input id="e-title" autocomplete="off" /></label>
+        <label class="h">Artista<input id="e-artist" autocomplete="off" /></label>
+        <label>Tom dos acordes<input id="e-key" autocomplete="off" placeholder="Pelo primeiro acorde" /></label>
+        <label>Capotraste da cifra<select id="e-capo"></select></label>
+        <label>Etiquetas
+            <input id="e-tags" autocomplete="off" placeholder="rock, treinar"/></label>
+        <label class="h">Afinação das cordas<input id="e-tuning" list="tunings" autocomplete="off" placeholder="Padrão (E A D G B E)" /></label>
+        <datalist id="tunings"></datalist>
+        <label class="h">Link para ouvir<input id="e-link" type="url" autocomplete="off" placeholder="https://"/></label>
+        <p id="e-msg" role="alert"></p>
+        <div class="row">
+          <button class="main" id="e-save">Salvar</button>
+          <button type="button" id="e-cancel">Cancelar</button><span style="flex: 1"></span>
+          <button type="button" id="e-del">Excluir música</button>
+        </div>
+      </form>
+    </main>
+
+    <script src="js/teoria-musical.js"></script>
+    <script src="js/musicas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
