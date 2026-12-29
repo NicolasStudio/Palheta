@@ -110,7 +110,14 @@ function readAll() {
 }
 
 function refreshList(all) {
-  const songs = all.map((x) => x.song);
+  // Vão junto os ajustes que mudam como a música aparece (formas, tom, capotraste, rolagem).
+  const st = readState();
+  const songs = all.map(({ song }) => {
+    const o = { ...song };
+    for (const k of ["created", "pos", "tr", "capoAt", "speed"])
+      if (st[song.id]?.[k] !== undefined) o[k] = st[song.id][k];
+    return o;
+  });
   const content =
     "// Gerado automaticamente a partir da pasta musicas/. Não edite aqui: edite os TXT.\n" +
     "// prettier-ignore\nconst MUSICAS = " +

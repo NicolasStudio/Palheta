@@ -64,6 +64,11 @@ Era pouco e se acabou`,
     draft = null,
     editId = null,
     saveBusy = false,
+    // Site publicado (GitHub Pages): só para ver e tocar; cadastrar e editar é no computador.
+    published =
+      !window.claude &&
+      location.protocol !== "file:" &&
+      !["localhost", "127.0.0.1"].includes(location.hostname),
     onlyHere = false; // sem o programa, o que é salvo fica só no navegador
   const chain = {};
   const write = (id, fn) => (chain[id] = (chain[id] || Promise.resolve()).catch(() => {}).then(fn));
@@ -363,7 +368,7 @@ Era pouco e se acabou`,
         id = esc(s.id),
         t = esc(s.title),
         more = I.chords.length > 6 ? "  …" : "";
-      return `<li><span class="key${I.real.length > 2 ? " long" : ""}" title="Tom ${esc(I.real)}"><svg viewBox="0 0 100 108" aria-hidden="true"><path d="${PICK}"/></svg><b>${esc(I.real)}</b></span><a class="song" href="#m-${id}"><strong>${t}</strong><span class="dim">${esc(s.artist || "Sem artista")} · ${s === EX ? "exemplo" : s.plays ? `tocada ${+s.plays}×` : "nova"}</span></a><span class="cs">${esc(I.chords.slice(0, 6).join("  "))}${more}</span><span class="k"><b>${capoText(I.capo)}</b><span class="dim">${esc(tuningName(s))}</span></span>${s === EX ? "" : `<div class="acts"><button class="star ic" data-f="${id}" aria-pressed="${!!s.fav}" aria-label="Favorita: ${t}" title="Favorita">${STAR}</button><a class="btn ic" href="#editar-${id}" aria-label="Editar: ${t}" title="Editar">${EDIT}</a><button class="ic" data-x="${id}" aria-label="Excluir: ${t}" title="Excluir">${DEL}</button></div>`}</li>`;
+      return `<li><span class="key${I.real.length > 2 ? " long" : ""}" title="Tom ${esc(I.real)}"><svg viewBox="0 0 100 108" aria-hidden="true"><path d="${PICK}"/></svg><b>${esc(I.real)}</b></span><a class="song" href="#m-${id}"><strong>${t}</strong><span class="dim">${esc(s.artist || "Sem artista")} · ${s === EX ? "exemplo" : s.plays ? `tocada ${+s.plays}×` : "nova"}</span></a><span class="cs">${esc(I.chords.slice(0, 6).join("  "))}${more}</span><span class="k"><b>${capoText(I.capo)}</b><span class="dim">${esc(tuningName(s))}</span></span>${s === EX ? "" : `<div class="acts"><button class="star ic" data-f="${id}" aria-pressed="${!!s.fav}" aria-label="Favorita: ${t}" title="Favorita">${STAR}</button>${published ? "" : `<a class="btn ic" href="#editar-${id}" aria-label="Editar: ${t}" title="Editar">${EDIT}</a><button class="ic" data-x="${id}" aria-label="Excluir: ${t}" title="Excluir">${DEL}</button>`}</div>`}</li>`;
     }).join("");
   }
   $("q").oninput = home;
@@ -526,7 +531,7 @@ Era pouco e se acabou`,
     $("s-star").innerHTML = STAR;
     $("s-star").hidden = s === EX;
     $("s-star").setAttribute("aria-pressed", !!s.fav);
-    $("s-edit").hidden = s === EX;
+    $("s-edit").hidden = published || s === EX;
     $("s-edit").href = "#editar-" + s.id;
     const ok = /^https:\/\//.test(s.link || "");
     $("s-link").hidden = !ok;
@@ -921,6 +926,8 @@ Era pouco e se acabou`,
     }
   };
 
+  $("new").hidden = published;
+
   // ---- tema ----
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () =>
@@ -953,7 +960,7 @@ Era pouco e se acabou`,
       s = null;
     if (m && (s = find(m[1]))) v = "song";
     else if (h === "acordes") v = "chords";
-    else if (h === "nova" || (ed && find(ed[1]))) v = "edit";
+    else if (!published && (h === "nova" || (ed && find(ed[1])))) v = "edit";
     for (const i of ["home", "chords", "song", "edit"]) $(i).hidden = i !== v;
     for (const a of document.querySelectorAll("#app nav a"))
       if (a.dataset.v === v) a.setAttribute("aria-current", "page");
@@ -1063,7 +1070,7 @@ Era pouco e se acabou`,
   // navegador e segue para o endereço do programa.
   async function goToProgram() {
     const HOME = "http://127.0.0.1:5510";
-    if (location.protocol !== "http:" || location.port === "5510") return false;
+    if (published || location.protocol !== "http:" || location.port === "5510") return false;
     try {
       const api = async (method, id, body) => {
         const r = await fetch(HOME + "/api/musicas" + (id ? "/" + id : ""), {
@@ -1092,9 +1099,7 @@ Era pouco e se acabou`,
   }
   // Fora do Claude e sem o programa, as músicas vêm de js/musicas.js.
   // Músicas novas e mudanças feitas pelo app ficam só neste navegador, por cima do arquivo.
-  const isLocal =
-    !window.claude &&
-    (location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname));
+  const isLocal = !window.claude;
   function localDb() {
     const KEY = "cad-songs";
     let notify = () => {};
@@ -1176,7 +1181,7 @@ Era pouco e se acabou`,
     const t = setTimeout(fail, 15000);
     try {
       if (isLocal && (await goToProgram())) return clearTimeout(t);
-      if (isLocal) db = (await filesDb()) || ((onlyHere = true), localDb());
+      if (isLocal) db = (!published && (await filesDb())) || ((onlyHere = true), localDb());
       else db = await window.claude?.use("db");
     } catch {}
     if (!db) {
