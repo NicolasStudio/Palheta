@@ -1,5 +1,5 @@
 // Programa local do Caderno de cifras: abre a página e salva cada música num TXT em musicas/<etiqueta>/.
-// Use pelo "Abrir caderno.bat". Só atende este computador.
+// Use pelo "Abrir Palheta.bat". Só atende este computador.
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -261,12 +261,12 @@ const server = http.createServer((req, res) =>
 );
 server.on("error", (e) => {
   if (e.code !== "EADDRINUSE") throw e;
-  console.log("O caderno já está aberto em outra janela. Abrindo a página...");
+  console.log("O Palheta já está aberto em outra janela. Abrindo a página...");
   open();
 });
 server.listen(PORT, "127.0.0.1", () => {
   refreshList(readAll());
-  console.log(`Caderno de cifras aberto em http://127.0.0.1:${PORT}/`);
-  console.log("Deixe esta janela aberta enquanto usa o caderno. Para encerrar, feche-a.");
+  console.log(`Palheta aberto em http://127.0.0.1:${PORT}/`);
+  console.log("Deixe esta janela aberta enquanto usa o Palheta. Para encerrar, feche-a.");
   open();
 });

@@ -810,7 +810,7 @@ Era pouco e se acabou`,
     $("e-del").hidden = !s;
     $("e-del").textContent = "Excluir música";
     $("e-msg").textContent = onlyHere
-      ? "Aberto sem o programa: o que você salvar fica só neste navegador. Para criar o TXT, abra pelo “Abrir caderno.bat”."
+      ? "Aberto sem o programa: o que você salvar fica só neste navegador. Para criar o TXT, abra pelo “Abrir Palheta.bat”."
       : "";
   }
   $("f").oninput = () => {
@@ -1008,7 +1008,7 @@ Era pouco e se acabou`,
       else openSong(n);
     }
   }
-  // Aberto pelo "Abrir caderno.bat": cada música é um TXT na pasta musicas/ (ver servidor.js).
+  // Aberto pelo "Abrir Palheta.bat": cada música é um TXT na pasta musicas/ (ver servidor.js).
   async function filesDb() {
     const API = "/api/musicas";
     const call = async (method, id, body) => {
