@@ -47,6 +47,21 @@ const MUSICAS = [
     "pos": {}
   },
   {
+    "title": "Há Tempos",
+    "artist": "Legião Urbana",
+    "key": "D",
+    "capo": 0,
+    "tuning": "Padrão (E A D G B E)",
+    "tags": [
+      "Rock"
+    ],
+    "link": "",
+    "text": "[Intro] D  Am  D  G 2x\n\n[Primeira Parte]\n\nD             Am\n Parece cocaína, mas é só tristeza\nD              Am\n Talvez tua cidade\n          D                     Am\nMuitos temores nascem do cansaço e da solidão\nD               Am\n E o descompasso  e o desperdício\n    G                      Em\nHerdeiros são agora da virtude que perdemos\nD                  Am               D              Am\n  Há tempos tive um  sonho, não me lembro, não me lembro\n\nF                     C   F                       C\n Tua tristeza é tão exata   e hoje o dia é tão bonito\nD                  Am   D                    G\n Já estamos acostumados   a nem termos mais nem isso\n    D              Am            D            Am\nOs sonhos vêm, os sonhos vão, o resto é imperfeito\n    D                Am\nDisseste que se tua voz\n                 D                    Am\nTivesse força igual à imensa dor que sentes\n      G                  Em\nTeu grito acordaria não só a tua casa\n       D               Am\nMas a vizinhança inteira\nD             Am\n E há tempos nem os santos\n\n[Segunda Parte]\n\n F                C\nTêm ao certo a medida da maldade\n      F                          C\nE há tempos são os jovens que adoecem\n      F                       C\nE há tempos o encanto está ausente\n                      F\nE há ferrugem nos sorrisos\n                          C\nE só o acaso estende os braços\n                          A\nA quem procura abrigo e proteção\n\n         D              G\nMeu amor, disciplina é liberdade\nD             G        D               G\n Compaixão é fortaleza, ter bondade é ter coragem\n       D                      C             G    D\nLá em casa tem um poço, mas a água é muito limpa",
+    "id": "smyacf05kho8l",
+    "created": 1798647726728,
+    "pos": {}
+  },
+  {
     "title": "Never Too Late",
     "artist": "Three Days Grace",
     "key": "Bb9",
@@ -112,6 +127,21 @@ const MUSICAS = [
     "pos": {}
   },
   {
+    "title": "Tempo Perdido",
+    "artist": "Legião Urbana",
+    "key": "C",
+    "capo": 0,
+    "tuning": "",
+    "tags": [
+      "Rock"
+    ],
+    "link": "",
+    "text": "[Intro] C  Am7  Bm  Em\n\n[Primeira Parte]\n\n           C                Am7\n Todos os dias quando acordo\nBm                  Em\n  Não tenho mais o tempo que passou\n           C          Am7\nMas tenho muito tempo\n       Bm              Em\nTemos todo o tempo do mundo\nC               Am7\n  Todos os dias antes de dormir\n Bm                          Em\nLembro e esqueço como foi o dia\n C              Am7\nSempre em frente\n     Bm               Em\nNão temos tempo a perder\n        C          Am7\nNosso suor sagrado\n            Bm\nÉ bem mais belo que esse\n         Em\nSangue amargo\n     C      Am7\nE tão sério\n      Bm   Em\nE selva___gem\n      Bm   Em\nE selva___gem\n      Bm   Em\nE selva___gem\n\n[Segunda Parte]\n\n C                   Am7        Bm\nVeja o sol dessa manhã tão cinza\n         Em                  C\nA tempestade que chega é da cor\n            Am7\nDos teus olhos\n    Bm      Em\nCasta_____nhos\n            C         Am7\nEntão me abraça forte    e me\n Bm\nDiz mais uma vez\n          Em       C         Am7\nQue já estamos distantes de tudo\n Bm                  Em\nTemos nosso próprio tempo\n Bm                  Em\nTemos nosso próprio tempo\n Bm                  Em\nTemos nosso próprio tempo\n\n[Terceira Parte]\n\n     C        Am7        Bm\nNão tenho medo do escuro\n         Em       C      Am7\nMas deixe as luzes acesas\n  Bm     Em\nAgo_____ra\n       C                  Am7\nO que foi escondido é o que se escondeu\n         Bm\nE o que foi  prometido\n     Em\nNinguém prometeu\n         C           Am7\nNem foi tempo perdido\n           Bm     Em\nSomos tão jo_____vens",
+    "id": "smyabu030dvcc",
+    "created": 1798646746860,
+    "pos": {}
+  },
+  {
     "title": "The Only Exception",
     "artist": "Paramore",
     "key": "A",
@@ -143,5 +173,63 @@ const MUSICAS = [
       "C": "-1,3,2,0,1,0",
       "F6(9)": "1,0,0,0,1,1"
     }
+  },
+  {
+    "title": "Índios",
+    "artist": "Legião Urbana",
+    "key": "G",
+    "capo": 0,
+    "tuning": "Padrão (E A D G B E)",
+    "tags": [
+      "Rock"
+    ],
+    "link": "",
+    "text": "[Intro]\n\n[Parte 1]\n\nE|--3--3---3----5----7---------------------------------------------|  \nB|-----------------------7--7----5--3--3---3-----------------------|  \nG|--4----4---4--5----7---------------------------------------------|    2x\nD|-----------------------7----7--5--4----4---4---------------------|  \nA|-----------------------------------------------------------------|  \nE|-----------------------------------------------------------------|\n\n[Parte 2]\n\nE|---3-2-3---3-2-3---3-2-3---3-2-3----5-3-5---5-3-5---5-3-5---5-3-5-| \nB|-1-------1-------1-------1--------3-------3-------3-------3-------| \nG|------------------------------------------------------------------| \nD|------------------------------------------------------------------| \nA|------------------------------------------------------------------| \nE|------------------------------------------------------------------| \n\nE|---7-5-7---7-5-7---7-5-7---7-5-7----7-5-7---7-5-7---7-5-7---7-5-7-| \nB|-3-------3-------3-------3--------5-------5-------5-------5-------| \nG|------------------------------------------------------------------| \nD|------------------------------------------------------------------| \nA|------------------------------------------------------------------| \nE|------------------------------------------------------------------| \n\nE|---8-7-8---8-7-8---8-7-8---8-7-8----8-7-8---8-7-8---8-7-8---8-7-8-| \nB|-5-------5-------5-------5--------7-------7-------7-------7-------| \nG|------------------------------------------------------------------| \nD|------------------------------------------------------------------| \nA|------------------------------------------------------------------| \nE|------------------------------------------------------------------| \n\nE|---10-8-10---10-8-10---10-8-10---10-8-10-| \nB|-7---------7---------7---------7---------| \nG|-----------------------------------------| \nD|-----------------------------------------| \nA|-----------------------------------------| \nE|-----------------------------------------| \n\nE|---10-8-10---10-8-10---10-8-10---10-8-10-| \nB|-8---------8---------8---------8---------| \nG|-----------------------------------------| \nD|-----------------------------------------| \nA|-----------------------------------------| \nE|-----------------------------------------|\n\n\n[Primeira Parte cantada]\n\nAm\n   Quem me dera ao menos uma vez\n        D\nTer de volta todo o ouro\n\nQue entreguei a quem\n       Bm\nConseguiu me convencer\n\nQue era prova de amizade\n       Em\nSe alguém levasse embora\n\nAté o que eu não tinha\n\nAm\n   Quem me dera ao menos uma vez\n      D\nEsquecer que acreditei\n\nQue era por brincadeira\n     Bm\nQue se cortava sempre um pano de chão\n    Em\nDe linho nobre e pura seda\n\nAm\n   Quem me dera ao menos uma vez\n      D\nExplicar o que ninguém\n\nConsegue entender\n            Bm\nQue o que aconteceu ainda está por vir\n       Em\nE o futuro não é mais\n\nComo era antigamente\n\nAm\n   Quem me dera ao menos uma vez\n    D\nProvar que quem tem mais\n\nDo que precisa ter\n       Bm\nQuase sempre se convence\n\nQue não tem o bastante\n Em\nFala demais por não ter nada a dizer\n\nAm\n   Quem me dera ao menos uma vez\n            D\nQue o mais simples fosse visto\n\nComo o mais importante\nBm\n   Mas nos deram espelhos\n   Em\nE vimos um mundo doente\n\nAm\n   Quem me dera ao menos uma vez\n      D\nEntender como um só Deus\n\nAo mesmo tempo é três\n        Bm\nE esse mesmo Deus foi morto por vocês\n        Em\nSua maldade, então\n\nDeixaram Deus tão triste\n\n[Segunda Parte Cantada]\n\nC  G/B        Am\n   Eu quis o perigo\n           D             G\nE até sangrei sozinho entenda\n   D/F#                    Em\nAssim pude trazer você de volta pra mim\n        C\nQuando descobri que é sempre só você\n          D         G        D/F#\nQue me entende do início ao fim\n\nEm\n   E é só você que tem\n   C\nA cura pro meu vício de insistir\n          D\nNessa saudade que eu sinto\n                F         G\nDe tudo que eu ainda não vi\n\n( G  C  D )2x\n\n[Terceira Parte Cantada]\n\nAm\n   Quem me dera ao menos uma vez\n       D\nAcreditar por um instante\n\nEm tudo que existe\n     Bm\nE acreditar que o mundo é perfeito\n       Em\nE que todas as pessoas são felizes\n\nAm\n   Quem me dera ao menos uma vez\n   D\nFazer com que o mundo\n\nSaiba que seu nome\n   Bm\nEstá em tudo e mesmo assim\n    Em\nNinguém lhe diz ao menos obrigado\n\nAm\n   Quem me dera ao menos uma vez\nD\n  Como a mais bela tribo\nBm\n   Dos mais belos índios\n     Em\nNão ser atacado por ser inocente\n\n[Quarta Parte Cantada]\n\nC  G/B        Am\n   Eu quis o perigo\n           D             G\nE até sangrei sozinho entenda\n   D/F#                    Em\nAssim pude trazer você de volta pra mim\n        C\nQuando descobri que é sempre só você\n          D         G        D/F#\nQue me entende do início ao fim\n\nEm\n   E é só você que tem\n   C\nA cura pro meu vício de insistir\n          D\nNessa saudade que eu sinto\n                F         G\nDe tudo que eu ainda não vi\n\n[Final]\n\nC\n  Nos deram espelhos\n                   F    G\nE vimos um mundo doente\n\nTentei chorar e não consegui",
+    "id": "smyac674m5bvj",
+    "created": 1798647315862,
+    "pos": {}
+  },
+  {
+    "title": "Ainda É Cedo",
+    "artist": "Legião Urbana",
+    "key": "Dm",
+    "capo": 0,
+    "tuning": "Padrão (E A D G B E)",
+    "tags": [],
+    "link": "",
+    "text": "[Intro] Dm  C  Am7 2x\n\n[Tab - Intro]\n\n      Dm   C       Am7     Dm   C      Am7\nE|-10-----------10------10----------10---------10-----| \nB|----10---13------10------10---13-----10---10----10--| \nG|----------------------------------------9-----------| \nD|----------------------------------------------------| \nA|----------------------------------------------------| \nE|----------------------------------------------------| \n\n[Primeira Parte]\n\n                   Dm\nUma menina me ensinou\nC                Am7\n  Quase tudo que eu sei\n                  Dm\nEra quase escravidão\n    C                       Am7\nMas ela me tratava como um rei\n\n                   Dm\nEla fazia muitos planos\nC                      Am7\n  Eu só queria estar ali\n                  Dm\nSempre ao lado dela\n        C         Am7\nEu não tinha onde ir\n\n                     Dm\nMas, egoísta que eu sou\nC                   Am7\n  Me esqueci de ajudar\n                      Dm\nA ela como ela me ajudou\nC                    Am7\n  E não quis me separar\n\n                      Dm\nEla também estava perdida\n      C                          Am7\nE por isso se agarrava a mim também\n                   Dm\nE eu me agarrava a ela\n               C              Am7\nPorque eu não tinha mais ninguém\n\n[Refrão]\n\n                     Dm\nE eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                     Dm\nE eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                      Dm\nAh eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                      Dm  C  Am7\nAh eu dizia: Ainda é cedo\n\n( Dm  C  Am7 )\n( Dm  C  Am7 )\n\n[Segunda Parte]\n\n                  Dm\nSei que ela terminou\nC                   Am7\n  O que eu não comecei\n                   Dm\nE o que ela descobriu\nC                    Am7\n  Eu aprendi também, eu sei\n\n                       Dm\nEla falou: - Você tem medo\n       C                        Am7\nAí eu disse: - Quem tem medo é você\n                     Dm\nFalamos o que não devia\nC                         Am7\n  Nunca ser dito por ninguém\n\n                        Dm\nEla me disse: - Eu não sei\nC                             Am7\n  Mais o que eu  sinto por você\n              Dm\nVamos dar um tempo\n    C              Am7\nUm dia a gente se vê\n\n[Refrão]\n\n                     Dm\nE eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                     Dm\nE eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                      Dm\nAh eu dizia: Ainda é cedo\n       C           Am7\nCedo, cedo, cedo, cedo\n                      Dm  C  Am7\nAh eu dizia: Ainda é cedo",
+    "id": "smyabxblrwzvd",
+    "created": 1798646901759,
+    "pos": {}
+  },
+  {
+    "title": "Estrelinha",
+    "artist": "Di Paullo e Paulino",
+    "key": "E",
+    "capo": 4,
+    "tuning": "",
+    "tags": [
+      "Sertanejo Raiz"
+    ],
+    "link": "",
+    "text": "[Intro] C  Dm  F  F  C  C9  C\n\n              Dm\nEnxugue esse rosto\n                              F\nE venha aqui fora, como de costume\n            C\nVamos conversar\n            C9            C\nPra te alegrar tem até vaga-lumes\n\n   C  Dm  Em  Dm\nTem dia   que  vai piorar\n         F\nSaudade vai apertar\n                     C\nAté que \"cê\" tá indo bem\n                         G\nFaz falta aqui pra mim também\n\n G         Dm\nLembra de quando\n                                  F\nEu ficava acordado até tarde, esperando\n          C\nSó pra ganhar\n\nUm beijo de boa noite antes de dormir?\n\n              Dm\nDaqui não é diferente\n                        F\nTe beijo, mas você não sente\n\n C\nQuando bater a saudade\n               G\nOlhe aqui pra cima\n                            Dm\nSabe lá no céu, aquela estrelinha\n                                   F ( F  Em  Dm )\nQue eu muitas vezes mostrei pra você?\n\nC\nHoje é minha morada\n           G\nA minha casinha\n                                Dm\nMesmo que de longe, tão pequenininha\n             G                C\nEla brilha mais toda vez que te vê\n\n[Solo] C  C  Dm  Em\n       Dm  F  C  C9  C\n\n             Dm\nEnxugue esse rosto\n                             F\nE venha aqui fora, como de costume\n             C\nVamos conversar\n          C9                 C\nPra te alegrar tem até vaga-lume\n\n   C  Dm  Em    Dm\nTem dia que   vai piorar\n         F\nSaudade vai apertar\n                    C\nAté que cê tá indo bem\n                         G\nFaz falta aqui pra mim também\n\n            Dm\nLembra de quando\n                                   F\nEu ficava acordada até tarde, esperando\n           C\nSó pra ganhar\n\nUm beijo de boa noite antes de dormir?\n\n                 Dm\nDaqui não é diferente\n                        F\nTe beijo, mas você não sente\n\n  C\nQuando bater a saudade\n               G\nOlhe aqui pra cima\n                            Dm\nSabe lá no céu, aquela estrelinha\n                                 F   ( F  C/E  Dm )\nQue eu muitas vezes mostrei pra você?\n\n C\nHoje é minha morada\n           G\nA minha casinha\n                               Dm\nMesmo que de longe, tão pequenininha\n              G                  C\nEla brilha mais toda vez que te vê\n\n( C9  C )\n\n   C9         C    C9  C\nEnxugue esse rosto",
+    "id": "smyacy9q7l5ch",
+    "created": 1798648625599,
+    "pos": {}
+  },
+  {
+    "title": "Seu Amor Ainda é Tudo",
+    "artist": "João Mineiro e Marciano",
+    "key": "Bm",
+    "capo": 0,
+    "tuning": "Padrão (E A D G B E)",
+    "tags": [
+      "Sertanejo Raiz"
+    ],
+    "link": "",
+    "text": "Bm                                  Em\nMuito prazer em revê-la você está bonita\nF#                                     Bm   F#\nMuito elegante mais jovem tão cheia de vida\nBm                                    Em\nEu ainda falo de flores e declamo seu nome\nF#                                        Bm   F#\nMesmo meus dedos me traem e disco seu telefone\n\n[Refrão]\n\nB                         A\nÉ minha cara, mudei, minha cara\n                       E\nMas por dentro eu não mudo\nC#m                                F#\nO sentimento não pára a doença não sara\n\n                  B        F#\nSeu amor ainda é tudo     tudo\n\nB                  G#m             C#m\nDaquele momento até hoje esperei você\n   F#                             B       F#\nDaquele maldito momento até hoje só você\n    B                   G#m               C#m\nEu sei que o culpado de não ter você, sou eu\n       F#                                     Bm   F#\nE esse medo terrível de amar outra vez . . .é meu\n\n[Solo] Bm  Em  Bm\n       F#  Bm  F#\n\n Bm                             Em\nSei não devia dizer e disse perdoa\nF#                                          Bm   F#\nBem que eu queria encontrá-la e sorrir numa boa\nBm                                   Em\nMas convenhamos a vida nos faz tão pequenos\nF#                                      Bm    F#\nNos preparamos pra muito e choramos por menos\n\n[Refrão]\n\n B                        A\nÉ minha cara, mudei, minha cara\n                       E\nMas por dentro eu não mudo\nC#m                                F#\nO sentimento não pára a doença não sara\n\n                  B       F#\nSeu amor ainda é tudo     tudo\n\nB                  G#m             C#m\nDaquele momento até hoje esperei você\n   F#                             B      F#\nDaquele maldito momento até hoje só você\n   B                    G#m               C#m\nEu sei que o culpado de não ter você, sou eu\n       F#                                      B  E     B\nE esse medo terrível de amar outra vez . . .é meeeeeeu",
+    "id": "smyabmnjynfg6",
+    "created": 1798646404030,
+    "pos": {}
   }
 ];
