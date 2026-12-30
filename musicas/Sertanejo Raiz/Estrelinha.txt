@@ -1,7 +1,7 @@
 Id: smyacy9q7l5ch
 Nome: Estrelinha
 Artista: Di Paullo e Paulino
-Tom: E
+Tom: C
 Capotraste: 4
 Afinação:
 Etiquetas: Sertanejo Raiz

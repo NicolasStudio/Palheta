@@ -849,7 +849,7 @@ Era pouco e se acabou`,
       // aproveita "Tom:" e "Capotraste" do texto colado
       const t = $("e-text").value,
         k = /^\s*tom:?\s*([A-G][#b]?m?)(?![\w])/im.exec(t),
-        sh = /forma\s+d[eo]s?\s+acordes?\s+no\s+tom\s+de\s+([A-G][#b]?m?)/i.exec(t),
+        sh = /forma\s+(?:d[eo]s?\s+acordes?\s+no\s+tom\s+)?de\s+([A-G][#b]?m?)(?![\w])/i.exec(t),
         c = /capo(?:traste)?[^\d\n]{0,20}(\d{1,2})/i.exec(t);
       if (!$("e-key").value && (sh || k)) $("e-key").value = (sh || k)[1];
       if ($("e-capo").value === "0" && c && +c[1] < 12) $("e-capo").value = c[1];

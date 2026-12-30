@@ -4,7 +4,7 @@ Artista: Legião Urbana
 Tom: Dm
 Capotraste: 0
 Afinação: Padrão (E A D G B E)
-Etiquetas:
+Etiquetas: Rock
 Link:
 ---
 [Intro] Dm  C  Am7 2x
@@ -122,4 +122,3 @@ Ah eu dizia: Ainda é cedo
 Cedo, cedo, cedo, cedo
                       Dm  C  Am7
 Ah eu dizia: Ainda é cedo
-
