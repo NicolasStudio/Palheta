@@ -50,9 +50,26 @@
 #tags:not(:empty) {
   padding-bottom: 12px;
 }
-#tags button[aria-pressed="true"] {
+#tags select {
+  width: auto;
+  max-width: 100%;
+  border-color: transparent;
+  background: var(--field);
+  font-weight: 600;
+  cursor: pointer;
+}
+#tags option {
+  background: var(--bg);
+  color: var(--ink);
+}
+#tags button[aria-pressed="true"],
+#tags select.on {
   background: var(--yel);
   color: var(--blk);
+}
+#tags .clear {
+  background: none;
+  text-decoration: underline;
 }
 #list {
   list-style: none;
@@ -176,6 +193,9 @@
   }
 }
 @media (max-width: 520px) {
+  #tags select {
+    flex: 1 1 40%;
+  }
   #tools {
     grid-template-columns: minmax(0, 1fr);
   }

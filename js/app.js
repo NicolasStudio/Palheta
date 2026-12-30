@@ -59,6 +59,7 @@ Era pouco e se acabou`,
     blocks = [],
     tag = "",
     tuning = "",
+    fav = false,
     noCapo = false,
     easy = false,
     draft = null,
@@ -308,20 +309,31 @@ Era pouco e se acabou`,
       mixed = (f) => songs.some(f) && !songs.every(f),
       hasCapo = mixed((s) => !info(s).capo),
       hasEasy = mixed((s) => info(s).easy);
-    if (tag && tag !== "*" && !T.includes(tag)) tag = "";
+    if (!T.includes(tag)) tag = "";
     if (U.length < 2 || !U.includes(tuning)) tuning = "";
     if (!hasCapo) noCapo = false;
     if (!hasEasy) easy = false;
-    const chip = (k, v, t, on) =>
-      `<button data-k="${k}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(t)}</button>`;
+    const chip = (k, t, on) => `<button data-k="${k}" aria-pressed="${!!on}">${t}</button>`,
+      // Listas: não ocupam mais espaço quando aparecem estilos ou afinações novas.
+      pick = (k, all, L, now, has) =>
+        `<select data-k="${k}" aria-label="${all}"${now ? ' class="on"' : ""}><option value="">${all}</option>${L.map(
+          (v) =>
+            `<option value="${esc(v)}"${v === now ? " selected" : ""}>${esc(v)} (${songs.filter((s) => has(s, v)).length})</option>`,
+        ).join("")}</select>`;
     $("tags").innerHTML = !songs.length
       ? ""
-      : chip("all", "", "Todas", !tag && !tuning && !noCapo && !easy) +
-        chip("tag", "*", "Favoritas", tag === "*") +
-        T.map((t) => chip("tag", t, t, tag === t)).join("") +
-        (U.length > 1 ? U.map((u) => chip("tuning", u, u, tuning === u)).join("") : "") +
-        (hasCapo ? chip("capo", "", "Sem capotraste", noCapo) : "") +
-        (hasEasy ? chip("easy", "", "Sem pestana", easy) : "");
+      : (T.length
+          ? pick("tag", "Todos os estilos", T, tag, (s, v) => (s.tags || []).includes(v))
+          : "") +
+        (U.length > 1
+          ? pick("tuning", "Todas as afinações", U, tuning, (s, v) => tuningName(s) === v)
+          : "") +
+        chip("fav", "Favoritas", fav) +
+        (hasCapo ? chip("capo", "Sem capotraste", noCapo) : "") +
+        (hasEasy ? chip("easy", "Sem pestana", easy) : "") +
+        (tag || tuning || fav || noCapo || easy
+          ? '<button data-k="clear" class="clear" aria-label="Limpar filtros">Limpar</button>'
+          : "");
   }
   function home() {
     const raw = $("q").value.trim(),
@@ -337,7 +349,8 @@ Era pouco e se acabou`,
         (!q ||
           norm(s.title + " " + s.artist + (byChord ? "" : " " + s.text)).includes(q) ||
           (byChord && words.every((w) => info(s).chords.includes(w)))) &&
-        (!tag || (tag === "*" ? s.fav : (s.tags || []).includes(tag))) &&
+        (!tag || (s.tags || []).includes(tag)) &&
+        (!fav || s.fav) &&
         (!tuning || tuningName(s) === tuning) &&
         (!noCapo || !info(s).capo) &&
         (!easy || info(s).easy),
@@ -377,20 +390,29 @@ Era pouco e se acabou`,
     ls.set("sort", $("sort").value);
     home();
   };
+  // A barra é redesenhada a cada mudança; o foco volta para o mesmo filtro.
+  function refilter(k) {
+    home();
+    ($("tags").querySelector(`[data-k="${k}"]`) || $("tags").firstElementChild)?.focus({
+      preventScroll: true,
+    });
+  }
+  $("tags").onchange = (e) => {
+    const { k } = e.target.dataset;
+    if (k === "tag") tag = e.target.value;
+    else tuning = e.target.value;
+    refilter(k);
+  };
   $("tags").onclick = (e) => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const { k, v } = b.dataset,
-      i = [...$("tags").children].indexOf(b);
-    if (k === "all") {
+    const k = e.target.closest("button")?.dataset.k;
+    if (!k) return;
+    if (k === "clear") {
       tag = tuning = "";
-      noCapo = easy = false;
-    } else if (k === "tag") tag = tag === v ? "" : v;
-    else if (k === "tuning") tuning = tuning === v ? "" : v;
+      fav = noCapo = easy = false;
+    } else if (k === "fav") fav = !fav;
     else if (k === "capo") noCapo = !noCapo;
     else easy = !easy;
-    home();
-    $("tags").children[i]?.focus({ preventScroll: true });
+    refilter(k);
   };
   async function remove(id) {
     await write(id, () => db.doc("songs/" + id).delete());
@@ -509,7 +531,7 @@ Era pouco e se acabou`,
       );
     $("o-capo").innerHTML = `<b>${cp ? cp + "ª casa" : "Sem"}</b>capotraste`;
     $("o-size").innerHTML = `<b>${size}</b>letra`;
-    $("o-speed").innerHTML = `<b>${cur.speed || 4}</b>rolagem`;
+    $("o-speed").innerHTML = `<b>${cur.speed || 2}</b>rolagem`;
     $("two").setAttribute("aria-pressed", two);
     $("two").textContent = two ? "Uma coluna" : "Duas colunas";
     $("tabs").hidden = !hasTab;
@@ -580,7 +602,7 @@ Era pouco e se acabou`,
       later({ tr: t });
     }
     if (a === "capo") later({ capoAt: Math.min(11, Math.max(0, capoNow() + d)) });
-    if (a === "speed") later({ speed: Math.min(12, Math.max(1, (cur.speed || 4) + d)) });
+    if (a === "speed") later({ speed: Math.min(12, Math.max(1, (cur.speed || 2) + d)) });
     if (a === "size") {
       size = Math.min(30, Math.max(11, size + d));
       ls.set("size", size);
@@ -712,7 +734,7 @@ Era pouco e se acabou`,
       last = performance.now();
     const step = (t) => {
       if (Math.abs(scrollY - y) > 3) y = scrollY;
-      y += ((t - last) / 1000) * (3 + (cur.speed || 4) * 4.5);
+      y += ((t - last) / 1000) * (3 + (cur.speed || 2) * 4.5);
       last = t;
       scrollTo(0, y);
       if (innerHeight + scrollY >= document.documentElement.scrollHeight - 1) return stop();
