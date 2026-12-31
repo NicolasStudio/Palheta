@@ -244,6 +244,23 @@ function hand(v) {
     return { n: 1 + f.filter((x) => x > lo).length, bar: [lo, a, b] };
   return { n: f.length };
 }
+// Power chord: tônica, quinta e oitava em cordas vizinhas, com a tônica na 6ª, 5ª ou 4ª corda.
+function powerShapes(r) {
+  const at = (s) => {
+      const n = mod(r - TUN[s]),
+        v = Array(6).fill(-1);
+      v[s] = n;
+      v[s + 1] = n + 2;
+      v[s + 2] = n + (s === 2 ? 3 : 2);
+      return { v, n, s };
+    },
+    // Primeiro a forma fechada (dedo 1 na tônica); a de corda solta vem logo depois.
+    rank = (x) => (!x.n ? 9 : x.n + (x.s === 2 ? 12 : 0)),
+    L = [0, 1, 2].map(at).sort((a, b) => rank(a) - rank(b)),
+    two = [...L[0].v]; // a primeira forma sem a oitava
+  two[L[0].s + 2] = -1;
+  return [...L.map((x) => x.v), two];
+}
 const VC = {};
 function voicings(name) {
   const o = spec(name);
@@ -260,6 +277,7 @@ function voicings(name) {
   }
   if (p.q === "9" && VC[k + "|9"]) return VC[k + "|9"];
   if (VC[k]) return VC[k];
+  if (o.iv.join() === "0,7" && o.b === o.r) return (VC[k] = powerShapes(o.r));
   const all = new Set(o.iv.map((i) => mod(o.r + i))),
     need = new Set(all);
   all.add(o.b);
